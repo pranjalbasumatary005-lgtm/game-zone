@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Game Zone – Housie & Spin Win</title>
+<meta name="theme-color" content="#0f0720"/>
+<style>
+/* ===== PORTAL STYLES ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0720;font-family:Arial,sans-serif;color:#f0e6ff;min-height:100vh}
+.portal-screen{display:none}
+.portal-screen.active{display:block}
+
+/* HOME PORTAL */
+.portal-home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.portal-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,#7c3aed22,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.portal-logo{font-size:clamp(2.5rem,8vw,4rem);font-weight:900;background:linear-gradient(135deg,#c4b5fd,#fbbf24,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;letter-spacing:-2px;margin-bottom:6px}
+.portal-tag{color:#a78bfa;font-size:.95rem;margin-bottom:36px;text-align:center}
+.game-cards{display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px}
+.game-card{border-radius:24px;padding:24px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.game-card:active{transform:scale(.97)}
+.game-card-housie{background:linear-gradient(135deg,#1a0d35,#2d1654);border:2px solid #7c3aed44}
+.game-card-spin{background:linear-gradient(135deg,#1a0d10,#2d2614);border:2px solid #fbbf2444}
+.game-card-icon{font-size:3rem;margin-bottom:10px}
+.game-card-name{font-size:1.4rem;font-weight:900;margin-bottom:4px}
+.game-card-housie .game-card-name{color:#c4b5fd}
+.game-card-spin .game-card-name{color:#fbbf24}
+.game-card-desc{font-size:.85rem;opacity:.7;margin-bottom:14px}
+.game-card-play{display:inline-block;border:none;border-radius:12px;padding:10px 24px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:Arial}
+.game-card-housie .game-card-play{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff}
+.game-card-spin .game-card-play{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f0720}
+.game-card-badge{position:absolute;top:14px;right:14px;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:20px}
+.badge-free{background:#4ade8033;color:#4ade80;border:1px solid #4ade8055}
+.badge-hot{background:#ef444433;color:#ef4444;border:1px solid #ef444455}
+.portal-footer{margin-top:24px;font-size:.75rem;color:#4c1d95;text-align:center}
+
+/* BACK BUTTON */
+.back-to-portal{position:fixed;top:12px;left:12px;z-index:9999;background:rgba(15,7,32,.85);border:1px solid #2d1654;color:#a78bfa;border-radius:10px;padding:7px 14px;cursor:pointer;font-size:.82rem;font-weight:700;backdrop-filter:blur(4px);font-family:Arial}
+
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0720;font-family:'Nunito',sans-serif;color:#f0e6ff;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#7c3aed;border-radius:3px}
+.screen{display:none}.active{display:block}
+/* HOME */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,#7c3aed33,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;text-align:center;padding:0 20px;width:100%;max-width:420px}
+.logo{font-family:'Baloo 2';font-size:clamp(3rem,12vw,5.5rem);font-weight:900;background:linear-gradient(135deg,#c4b5fd,#db2777,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px;line-height:1}
+.tagline{color:#a78bfa;font-size:1rem;margin:8px 0 28px}
+.stats{display:flex;gap:12px;justify-content:center;margin-bottom:28px}
+.stat{background:#1a0d35;border:1px solid #2d1654;border-radius:14px;padding:12px 18px;text-align:center}
+.stat-val{font-family:'Baloo 2';font-size:1.4rem;font-weight:900;color:#c4b5fd}
+.stat-lbl{font-size:0.7rem;color:#6b46c1}
+.btn-primary{display:block;width:100%;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:none;border-radius:14px;padding:16px;font-size:1.05rem;font-weight:800;cursor:pointer;margin-bottom:10px;font-family:'Nunito';letter-spacing:.3px;transition:opacity .2s,transform .1s}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{display:block;width:100%;background:transparent;color:#c4b5fd;border:2px solid #7c3aed;border-radius:14px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;margin-bottom:10px;font-family:'Nunito';transition:opacity .2s}
+.btn-ghost{display:block;width:100%;background:transparent;color:#6b46c1;border:1px solid #2d1654;border-radius:12px;padding:12px;font-size:.9rem;font-weight:700;cursor:pointer;margin-bottom:10px;font-family:'Nunito'}
+.features{padding:32px 20px;max-width:500px;margin:0 auto}
+.feat-card{display:flex;align-items:flex-start;background:#150a2e;border:1px solid #2d1654;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.feat-icon{font-size:1.8rem;margin-right:14px;flex-shrink:0}
+.feat-title{font-weight:800;color:#e9d5ff}
+.feat-desc{font-size:.8rem;color:#7c3aed;margin-top:2px}
+/* GAME */
+.game-wrap{max-width:600px;margin:0 auto;padding:14px}
+.navbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.btn-back{background:none;border:1px solid #2d1654;color:#a78bfa;border-radius:10px;padding:6px 14px;cursor:pointer;font-size:.85rem;font-family:'Nunito'}
+.nav-title{font-family:'Baloo 2';font-weight:900;color:#c4b5fd;font-size:1.1rem}
+.cur-box{background:#150a2e;border:1px solid #2d1654;border-radius:24px;padding:18px;text-align:center;margin-bottom:12px;box-shadow:0 0 40px #7c3aed22}
+.cur-label{font-size:.7rem;color:#6b46c1;letter-spacing:2px;text-transform:uppercase}
+.cur-num{font-family:'Baloo 2';font-size:5rem;font-weight:900;line-height:1;background:linear-gradient(135deg,#c4b5fd,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:4px 0}
+.cur-info{font-size:.75rem;color:#6b46c1}
+.recent-nums{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.recent-num{background:#2d1654;border-radius:6px;padding:3px 8px;font-size:.75rem;color:#7c3aed;font-weight:700}
+.controls{display:flex;gap:10px;margin-bottom:10px}
+.speed-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:.78rem;color:#6b46c1}
+.speed-row input{flex:1;accent-color:#7c3aed}
+.ticket-card{background:#150a2e;border:1px solid #2d1654;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 24px #7c3aed11}
+.ticket-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ticket-title{font-family:'Baloo 2';font-weight:800;color:#a78bfa;font-size:.85rem}
+.prize-badges{display:flex;gap:5px;flex-wrap:wrap}
+.prize-badge{font-size:.68rem;padding:2px 7px;border-radius:20px;font-weight:700;transition:all .3s;white-space:nowrap}
+.prize-badge.won{background:#4ade8033;color:#4ade80;border:1px solid #4ade8055}
+.prize-badge.pending{background:#2d165466;color:#6b46c1;border:1px solid #2d1654}
+.ticket-grid{width:100%;border-collapse:separate;border-spacing:3px}
+.ticket-grid td{height:36px;text-align:center;border-radius:8px;font-weight:800;font-size:clamp(.75rem,2.5vw,.95rem);transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+.ticket-grid td.empty{background:#0f0720}
+.ticket-grid td.normal{background:#1e0f3a;color:#c4b5fd;border:1px solid #2d1654}
+.ticket-grid td.marked{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;transform:scale(1.06);box-shadow:0 0 16px #7c3aed88}
+.row-bar{width:4px;height:34px;border-radius:4px;margin:0 auto}
+.progress-wrap{margin-top:10px}
+.progress-label{display:flex;justify-content:space-between;font-size:.7rem;color:#6b46c1;margin-bottom:4px}
+.progress-track{height:4px;background:#1e0f3a;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#db2777);border-radius:4px;transition:width .5s ease}
+/* BOARD */
+.board-card{background:#150a2e;border:1px solid #2d1654;border-radius:20px;padding:14px;margin-bottom:12px}
+.board-title{font-size:.7rem;color:#6b46c1;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:10px}
+.board-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.board-num{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:clamp(.55rem,1.4vw,.72rem);font-weight:700;transition:all .3s}
+.board-num.uncalled{background:#0f0720;color:#2d1654;border:1px solid #1a0d35}
+.board-num.called{border:1px solid transparent}
+.board-num.current{transform:scale(1.18);box-shadow:0 0 12px #fbbf2488;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f0720}
+/* TOAST */
+.toast-wrap{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:8px;align-items:center;width:90%;max-width:400px;pointer-events:none}
+.toast{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-radius:14px;padding:12px 20px;font-weight:800;font-size:.95rem;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.4);animation:slideDown .3s ease}
+.toast.success{background:linear-gradient(135deg,#4ade80,#14b8a6);color:#0f172a}
+/* PAYMENT */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;z-index:2000;padding:16px}
+.modal{background:#150a2e;border:1px solid #2d1654;border-radius:24px;padding:28px 22px;width:100%;max-width:400px;box-shadow:0 0 80px #7c3aed44}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-family:'Baloo 2';font-size:1.4rem;font-weight:800;color:#f0e6ff}
+.close-btn{background:#2d1654;border:none;color:#a78bfa;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;line-height:32px}
+.plan-card{border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .2s;margin-bottom:8px;position:relative}
+.plan-name{font-weight:800;font-size:1rem;color:#f0e6ff}
+.plan-sub{font-size:.75rem;color:#a78bfa;margin-top:2px}
+.plan-price{font-size:1.4rem;font-weight:900}
+.plan-row{display:flex;justify-content:space-between;align-items:center}
+.popular-tag{position:absolute;top:-9px;right:12px;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff}
+.form-label{display:block;font-size:.8rem;color:#a78bfa;margin-bottom:4px}
+.form-input{width:100%;background:#1a0d35;border:1.5px solid #2d1654;border-radius:10px;padding:10px 14px;color:#f0e6ff;font-size:.9rem;outline:none;font-family:'Nunito';margin-bottom:4px}
+.form-input:focus{border-color:#7c3aed}
+.form-err{color:#ef4444;font-size:.72rem;margin-bottom:8px}
+.form-group{margin-bottom:12px}
+.btn-row{display:flex;gap:10px}
+.secure-note{margin-top:10px;font-size:.7rem;color:#6b46c1;text-align:center}
+.howto-step{display:flex;align-items:flex-start;background:#150a2e;border:1px solid #2d1654;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.howto-icon{font-size:1.7rem;margin-right:14px;flex-shrink:0}
+.howto-title{font-weight:800;color:#e9d5ff}
+.howto-desc{font-size:.82rem;color:#7c3aed;margin-top:3px}
+/* GAMEOVER */
+.gameover-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.gameover-box{background:#150a2e;border:1px solid #2d1654;border-radius:24px;padding:40px 28px;text-align:center;max-width:360px;width:100%;box-shadow:0 0 80px #7c3aed55}
+.gameover-icon{font-size:3.5rem;margin-bottom:12px}
+.gameover-title{font-family:'Baloo 2';font-size:1.8rem;font-weight:900;margin-bottom:8px}
+.gameover-sub{color:#7c3aed;margin-bottom:28px;font-size:.9rem}
+/* CONFETTI */
+.confetti-piece{position:fixed;top:-20px;width:10px;height:10px;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:2500}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+
+/* ===== SPIN STYLES ===== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0720;font-family:Arial,sans-serif;color:#f0e6ff;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+h1{font-size:2rem;font-weight:900;background:linear-gradient(135deg,#fbbf24,#f59e0b,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0 4px;letter-spacing:-1px}
+.tagline{color:#a78bfa;font-size:.9rem;margin-bottom:20px}
+.wheel-wrap{position:relative;width:320px;height:320px;margin:0 auto 20px}
+canvas{border-radius:50%;box-shadow:0 0 40px #fbbf2444}
+.pointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:2.2rem;filter:drop-shadow(0 4px 8px #000);z-index:10}
+.prize-display{background:#150a2e;border:2px solid #fbbf2444;border-radius:20px;padding:16px 24px;text-align:center;margin-bottom:16px;min-height:70px;width:90%;max-width:400px}
+.prize-label{font-size:.8rem;color:#a78bfa;margin-bottom:4px}
+.prize-value{font-size:1.6rem;font-weight:900;color:#fbbf24}
+.ticket-info{font-size:.8rem;color:#6b46c1;margin-top:4px}
+.spin-btn{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f0720;border:none;border-radius:16px;padding:16px 48px;font-size:1.2rem;font-weight:900;cursor:pointer;margin-bottom:16px;box-shadow:0 4px 20px #fbbf2444;transition:transform .1s,opacity .2s}
+.spin-btn:active{transform:scale(.96)}
+.spin-btn:disabled{opacity:.5;cursor:not-allowed}
+.tickets-row{display:flex;gap:10px;margin-bottom:16px;justify-content:center}
+.ticket-btn{background:#2d1654;border:2px solid #7c3aed;color:#c4b5fd;border-radius:12px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:.9rem;transition:all .2s}
+.ticket-btn:hover{background:#7c3aed;color:#fff}
+.history{width:90%;max-width:400px;background:#150a2e;border:1px solid #2d1654;border-radius:16px;padding:14px;margin-bottom:20px}
+.history h3{font-size:.85rem;color:#a78bfa;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
+.history-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #2d165433;font-size:.85rem}
+.history-item:last-child{border-bottom:none}
+.win{color:#4ade80}
+.lose{color:#6b46c1}
+.stats{display:flex;gap:10px;width:90%;max-width:400px;margin-bottom:20px}
+.stat-box{flex:1;background:#150a2e;border:1px solid #2d1654;border-radius:12px;padding:10px;text-align:center}
+.stat-val{font-size:1.3rem;font-weight:900;color:#fbbf24}
+.stat-lbl{font-size:.7rem;color:#6b46c1;margin-top:2px}
+/* Payment Modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.modal{background:#150a2e;border:1px solid #fbbf2433;border-radius:24px;padding:28px 22px;width:100%;max-width:380px;box-shadow:0 0 60px #fbbf2422}
+.modal h2{font-size:1.4rem;font-weight:900;color:#fbbf24;margin-bottom:16px;text-align:center}
+.plan{border-radius:14px;padding:14px;cursor:pointer;margin-bottom:8px;border:2px solid #2d1654;background:#1a0d35;transition:all .2s}
+.plan.sel{border-color:#fbbf24;background:#fbbf2411}
+.plan-row{display:flex;justify-content:space-between;align-items:center}
+.plan-name{font-weight:800;color:#f0e6ff}
+.plan-sub{font-size:.75rem;color:#a78bfa;margin-top:2px}
+.plan-price{font-size:1.3rem;font-weight:900;color:#fbbf24}
+.pay-btn{width:100%;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f0720;border:none;border-radius:12px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px}
+.close-btn{background:none;border:none;color:#a78bfa;font-size:1.2rem;cursor:pointer;float:right;margin-top:-8px}
+/* Toast */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f0720;border-radius:14px;padding:12px 24px;font-weight:800;font-size:1rem;z-index:2000;animation:slideDown .3s ease;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+@keyframes slideDown{from{opacity:0;transform:translateX(-50%) translateY(-20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.confetti-piece{position:fixed;top:-20px;width:10px;height:10px;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:1500}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+</style>
+</head>
+<body>
+
+<!-- PORTAL HOME -->
+<div id="portal-home" class="portal-screen active">
+  <div class="portal-home">
+    <div class="portal-glow"></div>
+    <div class="portal-logo">🎮 GAME ZONE</div>
+    <div class="portal-tag">India ke best online games — ek jagah!</div>
+    <div class="game-cards">
+
+      <div class="game-card game-card-housie" onclick="showGame('housie')">
+        <div class="game-card-badge badge-free">FREE</div>
+        <div class="game-card-icon">🎱</div>
+        <div class="game-card-name">HOUSIE</div>
+        <div class="game-card-desc">Online Tambola • 90 Numbers • 5 Prizes jeeto</div>
+        <button class="game-card-play">Khelein →</button>
+      </div>
+
+      <div class="game-card game-card-spin" onclick="showGame('spin')">
+        <div class="game-card-badge badge-hot">🔥 HOT</div>
+        <div class="game-card-icon">🎰</div>
+        <div class="game-card-name">SPIN & WIN</div>
+        <div class="game-card-desc">Lucky Wheel • ₹1000 tak jeeto • Har spin exciting!</div>
+        <button class="game-card-play">Spin Karo →</button>
+      </div>
+
+    </div>
+    <div class="portal-footer">🔒 Secure Payments · Razorpay · UPI · Card</div>
+  </div>
+</div>
+
+<!-- HOUSIE GAME -->
+<div id="portal-housie" class="portal-screen">
+  <button class="back-to-portal" onclick="showPortal()">← Games</button>
+  
+
+<div id="toast-wrap" class="toast-wrap"></div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="hero">
+    <div class="glow"></div>
+    <div class="hero-inner">
+      <div style="font-size:3.5rem;margin-bottom:6px">🎱</div>
+      <div class="logo">HOUSIE</div>
+      <div class="tagline">India ka #1 Online Tambola Game</div>
+      <div class="stats">
+        <div class="stat"><div class="stat-val">10K+</div><div class="stat-lbl">Players</div></div>
+        <div class="stat"><div class="stat-val">₹10</div><div class="stat-lbl">Se Shuru</div></div>
+        <div class="stat"><div class="stat-val">5</div><div class="stat-lbl">Prizes</div></div>
+      </div>
+      <button class="btn-primary" onclick="startGame(1)">🎮 Free Game Khelein</button>
+      <button class="btn-secondary" onclick="openPayment()">💳 Zyada Tickets Kharido</button>
+      <button class="btn-ghost" onclick="showScreen('howto')">📖 Kaise Khelein?</button>
+      <div style="margin-top:16px;font-size:.72rem;color:#4c1d95">🔒 Secure · UPI · Card · Net Banking</div>
+    </div>
+  </div>
+  <div class="features">
+    <h2 style="font-family:'Baloo 2';text-align:center;color:#c4b5fd;margin-bottom:18px;font-size:1.3rem">Kyun khelein Housie?</h2>
+    <div class="feat-card"><div class="feat-icon">⚡</div><div><div class="feat-title">Instant Ticket</div><div class="feat-desc">Auto-generated ticket, khud mark karne ki zaroorat nahi</div></div></div>
+    <div class="feat-card"><div class="feat-icon">🏆</div><div><div class="feat-title">5 Prizes</div><div class="feat-desc">Early Five, 3 Rows aur Full House jeetne ka mauka</div></div></div>
+    <div class="feat-card"><div class="feat-icon">🎯</div><div><div class="feat-title">Auto Play</div><div class="feat-desc">Speed control ke saath automatic number calling</div></div></div>
+    <div class="feat-card"><div class="feat-icon">📱</div><div><div class="feat-title">Mobile Friendly</div><div class="feat-desc">Phone pe bhi perfectly kaam karta hai</div></div></div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div id="screen-howto" class="screen">
+  <div style="max-width:500px;margin:0 auto;padding:24px 20px">
+    <button class="btn-back" onclick="showScreen('home')" style="margin-bottom:20px">← Wapas</button>
+    <h1 style="font-family:'Baloo 2';font-size:1.8rem;font-weight:900;color:#c4b5fd;margin-bottom:20px">📖 Kaise Khelein?</h1>
+    <div class="howto-step"><div class="howto-icon">1️⃣</div><div><div class="howto-title">Ticket Lein</div><div class="howto-desc">Free mein 1 ticket milti hai. Zyada tickets ke liye buy karein.</div></div></div>
+    <div class="howto-step"><div class="howto-icon">2️⃣</div><div><div class="howto-title">Game Shuru Karein</div><div class="howto-desc">"Free Game Khelein" dabao — aapka ticket ready ho jaega.</div></div></div>
+    <div class="howto-step"><div class="howto-icon">3️⃣</div><div><div class="howto-title">Number Call Karein</div><div class="howto-desc">"Call Next" ya "Auto Play" se numbers nikaalein.</div></div></div>
+    <div class="howto-step"><div class="howto-icon">4️⃣</div><div><div class="howto-title">Auto Mark</div><div class="howto-desc">Aapke ticket ka number aane pe automatically mark ho jaata hai.</div></div></div>
+    <div class="howto-step"><div class="howto-icon">5️⃣</div><div><div class="howto-title">Prize Jeeto!</div><div class="howto-desc">Early Five, Row ya Full House complete hone pe prize milta hai!</div></div></div>
+    <h2 style="font-family:'Baloo 2';color:#c4b5fd;margin:24px 0 14px;font-size:1.2rem">🏆 Prizes</h2>
+    <div class="howto-step"><div class="howto-icon">⚡</div><div><div class="howto-title">Early Five</div><div class="howto-desc">Ticket ke pehle 5 numbers mark ho jaayein</div></div></div>
+    <div class="howto-step"><div class="howto-icon">⬆️</div><div><div class="howto-title">Top Row</div><div class="howto-desc">Pehli line ke saare numbers mark ho jaayein</div></div></div>
+    <div class="howto-step"><div class="howto-icon">➡️</div><div><div class="howto-title">Middle Row</div><div class="howto-desc">Beech wali line ke saare numbers mark ho jaayein</div></div></div>
+    <div class="howto-step"><div class="howto-icon">⬇️</div><div><div class="howto-title">Bottom Row</div><div class="howto-desc">Neeche wali line ke saare numbers mark ho jaayein</div></div></div>
+    <div class="howto-step"><div class="howto-icon">🏆</div><div><div class="howto-title">Full House</div><div class="howto-desc">Ticket ke saare numbers mark ho jaayein</div></div></div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="screen-game" class="screen">
+  <div class="game-wrap">
+    <div class="navbar">
+      <button class="btn-back" onclick="showScreen('home')">← Home</button>
+      <span class="nav-title">🎱 HOUSIE</span>
+      <button class="btn-back" onclick="newGame()">🔄 New</button>
+    </div>
+    <div class="cur-box">
+      <div class="cur-label">Ab Aaya</div>
+      <div class="cur-num" id="cur-num">—</div>
+      <div class="cur-info" id="cur-info">0 nikaale · 90 bache</div>
+      <div class="recent-nums" id="recent-nums"></div>
+    </div>
+    <div class="controls">
+      <button class="btn-primary" id="btn-call" onclick="callNext()" style="flex:1;margin:0">🎱 Call Next</button>
+      <button class="btn-secondary" id="btn-auto" onclick="toggleAuto()" style="flex:1;margin:0">▶ Auto Play</button>
+    </div>
+    <div class="speed-row">
+      <span>🐢</span>
+      <input type="range" min="1000" max="5000" step="500" value="3000" id="speed-slider" oninput="updateSpeed(this.value)"/>
+      <span>🐇</span>
+      <span id="speed-label" style="color:#a78bfa;font-weight:700;min-width:30px">3s</span>
+    </div>
+    <div id="tickets-container"></div>
+    <button class="btn-ghost" onclick="openPayment()" style="margin-bottom:12px">+ Aur Ticket Kharido</button>
+    <div class="board-card">
+      <div class="board-title">Numbers Board</div>
+      <div class="board-grid" id="board-grid"></div>
+    </div>
+  </div>
+  <div class="gameover-overlay" id="gameover" style="display:none">
+    <div class="gameover-box">
+      <div class="gameover-icon" id="go-icon">🎱</div>
+      <div class="gameover-title" id="go-title" style="color:#c4b5fd">Game Over!</div>
+      <div class="gameover-sub" id="go-sub">0 numbers call hue</div>
+      <button class="btn-primary" onclick="newGame()" style="margin-bottom:10px">🎮 Phir Se Khelein</button>
+      <button class="btn-ghost" onclick="showScreen('home')" style="width:100%">🏠 Home Jao</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="payment-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🎱 Ticket Kharido</div>
+      <button class="close-btn" onclick="closePayment()">✕</button>
+    </div>
+    <div id="pay-step-choose">
+      <div id="plan-list"></div>
+      <button class="btn-primary" onclick="payStep2()" style="margin-top:4px">Aage Badhein →</button>
+    </div>
+    <div id="pay-step-form" style="display:none">
+      <div style="font-size:.85rem;color:#a78bfa;margin-bottom:14px">
+        Selected: <strong id="sel-plan-label" style="color:#f0e6ff"></strong>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Aapka Naam *</label>
+        <input class="form-input" id="f-name" type="text" placeholder="Jaise: Rahul Sharma"/>
+        <div class="form-err" id="err-name"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number *</label>
+        <input class="form-input" id="f-phone" type="tel" placeholder="10 digit number"/>
+        <div class="form-err" id="err-phone"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email (optional)</label>
+        <input class="form-input" id="f-email" type="email" placeholder="aapka@email.com"/>
+        <div class="form-err" id="err-email"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="payStep1()" style="flex:1;margin:0">← Wapas</button>
+        <button class="btn-primary" id="pay-btn" onclick="processPay()" style="flex:2;margin:0">💳 Pay Karein</button>
+      </div>
+      <div class="secure-note">🔒 Razorpay se secure · UPI · Card · Net Banking</div>
+      <div style="margin-top:10px;font-size:.68rem;color:#4c1d95;text-align:center">✅ Razorpay payment active hai</div>
+    </div>
+    <div id="pay-step-done" style="display:none;text-align:center;padding:24px 0">
+      <div style="font-size:3rem;margin-bottom:10px">🎉</div>
+      <div style="font-family:'Baloo 2';font-size:1.5rem;font-weight:900;color:#4ade80">Payment Successful!</div>
+      <div style="color:#a78bfa;margin-top:8px" id="pay-success-msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ GAME STATE ============
+let tickets = [], markedPerTicket = [], claimedPerTicket = [];
+let bag = [], called = [], calledSet = new Set();
+let autoPlay = false, speed = 3000, autoTimer = null;
+let totalTickets = 1;
+
+const COL_COLORS = ["#f59e0b","#10b981","#3b82f6","#8b5cf6","#ec4899","#14b8a6","#f97316","#06b6d4","#a855f7"];
+const ROW_COLORS = ["#7c3aed","#db2777","#d97706"];
+const PLANS = [
+  {id:"basic", label:"1 Ticket", price:10, tickets:1, color:"#7c3aed", popular:false},
+  {id:"value", label:"3 Tickets", price:25, tickets:3, color:"#db2777", popular:true},
+  {id:"premium", label:"6 Tickets", price:45, tickets:6, color:"#d97706", popular:false},
+];
+const PRIZES = [
+  {id:"early5", label:"Early Five", icon:"⚡"},
+  {id:"topRow", label:"Top Row", icon:"⬆️"},
+  {id:"midRow", label:"Middle Row", icon:"➡️"},
+  {id:"botRow", label:"Bottom Row", icon:"⬇️"},
+  {id:"fullHouse", label:"Full House", icon:"🏆"},
+];
+let selPlan = PLANS[1];
+
+// ============ UTILS ============
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function generateTicket(){
+  const t=Array.from({length:3},()=>Array(9).fill(null));
+  const ranges=[[1,9],[10,19],[20,29],[30,39],[40,49],[50,59],[60,69],[70,79],[80,90]];
+  const cc=Array(9).fill(0);
+  const filled=Array.from({length:3},()=>[]);
+  for(let r=0;r<3;r++){
+    const cols=[];let att=0;
+    while(cols.length<5&&att<2000){const c=Math.floor(Math.random()*9);if(!cols.includes(c)&&cc[c]<3){cols.push(c);cc[c]++;}att++;}
+    filled[r]=cols;
+  }
+  const used=Array.from({length:9},()=>new Set());
+  for(let r=0;r<3;r++)for(const c of filled[r]){
+    const[mn,mx]=ranges[c];let n,a=0;
+    do{n=Math.floor(Math.random()*(mx-mn+1))+mn;a++;}while(used[c].has(n)&&a<100);
+    used[c].add(n);t[r][c]=n;
+  }
+  for(let c=0;c<9;c++){
+    const rows=[];for(let r=0;r<3;r++)if(t[r][c]!==null)rows.push({r,v:t[r][c]});
+    rows.sort((a,b)=>a.v-b.v);
+    const ri=rows.map(x=>x.r);
+    ri.forEach((r,i)=>{t[r][c]=rows[i].v;});
+  }
+  return t;
+}
+
+function checkPrizes(ticket, cSet, claimed){
+  const won={};
+  if(!claimed.early5){let cnt=0;ticket.flat().forEach(n=>{if(n&&cSet.has(n))cnt++;});if(cnt>=5)won.early5=true;}
+  [["topRow",0],["midRow",1],["botRow",2]].forEach(([k,i])=>{
+    if(!claimed[k]){const nums=ticket[i].filter(Boolean);if(nums.length&&nums.every(n=>cSet.has(n)))won[k]=true;}
+  });
+  if(!claimed.fullHouse){const all=ticket.flat().filter(Boolean);if(all.length&&all.every(n=>cSet.has(n)))won.fullHouse=true;}
+  return won;
+}
+
+// ============ TOAST ============
+function showToast(msg,type="prize"){
+  const wrap=document.getElementById("toast-wrap");
+  const d=document.createElement("div");
+  d.className="toast"+(type==="success"?" success":"");
+  d.textContent=msg;
+  wrap.appendChild(d);
+  setTimeout(()=>d.remove(),3000);
+}
+
+// ============ CONFETTI ============
+function launchConfetti(){
+  const colors=["#7c3aed","#db2777","#fbbf24","#4ade80","#60a5fa"];
+  for(let i=0;i<50;i++){
+    setTimeout(()=>{
+      const el=document.createElement("div");
+      el.className="confetti-piece";
+      el.style.left=Math.random()*100+"vw";
+      el.style.background=colors[Math.floor(Math.random()*colors.length)];
+      el.style.width=el.style.height=(Math.random()*8+5)+"px";
+      el.style.animationDuration=(Math.random()*2+1.5)+"s";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),4000);
+    },i*60);
+  }
+}
+
+// ============ SCREEN ============
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("screen-"+id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+// ============ RENDER ============
+function renderBoard(){
+  const grid=document.getElementById("board-grid");
+  if(!grid)return;
+  grid.innerHTML="";
+  const cur=called[0];
+  for(let n=1;n<=90;n++){
+    const div=document.createElement("div");
+    div.className="board-num";
+    const col=Math.floor((n-1)/10);
+    if(n===cur){
+      div.classList.add("current");
+    } else if(calledSet.has(n)){
+      div.classList.add("called");
+      div.style.background=COL_COLORS[col]+"33";
+      div.style.color=COL_COLORS[col];
+      div.style.border="1px solid "+COL_COLORS[col]+"55";
+    } else {
+      div.classList.add("uncalled");
+    }
+    div.textContent=n;
+    grid.appendChild(div);
+  }
+}
+
+function renderTickets(){
+  const con=document.getElementById("tickets-container");
+  if(!con)return;
+  con.innerHTML="";
+  tickets.forEach((tk,i)=>{
+    const marked=markedPerTicket[i]||new Set();
+    const claimed=claimedPerTicket[i]||{};
+    const total=tk.flat().filter(Boolean).length;
+    const markedCount=tk.flat().filter(n=>n&&marked.has(n)).length;
+
+    const card=document.createElement("div");
+    card.className="ticket-card";
+
+    // Header
+    const hdr=document.createElement("div");hdr.className="ticket-header";
+    const ttl=document.createElement("div");ttl.className="ticket-title";ttl.textContent="🎱 TICKET #"+(i+1);
+    const badges=document.createElement("div");badges.className="prize-badges";
+    PRIZES.forEach(p=>{
+      const b=document.createElement("span");
+      b.className="prize-badge "+(claimed[p.id]?"won":"pending");
+      b.textContent=p.icon+" "+p.label;
+      badges.appendChild(b);
+    });
+    hdr.appendChild(ttl);hdr.appendChild(badges);card.appendChild(hdr);
+
+    // Table
+    const tbl=document.createElement("table");tbl.className="ticket-grid";
+    tk.forEach((row,ri)=>{
+      const tr=document.createElement("tr");
+      // Row bar
+      const barTd=document.createElement("td");
+      barTd.style.width="18px";barTd.style.padding="0 2px";
+      const bar=document.createElement("div");bar.className="row-bar";bar.style.background=ROW_COLORS[ri];
+      barTd.appendChild(bar);tr.appendChild(barTd);
+      row.forEach(num=>{
+        const td=document.createElement("td");
+        if(!num){td.className="empty";}
+        else if(marked.has(num)){td.className="marked";td.textContent=num;}
+        else{td.className="normal";td.textContent=num;}
+        tr.appendChild(td);
+      });
+      tbl.appendChild(tr);
+    });
+    card.appendChild(tbl);
+
+    // Progress
+    const pw=document.createElement("div");pw.className="progress-wrap";
+    pw.innerHTML=`<div class="progress-label"><span>Progress</span><span>${markedCount} / ${total}</span></div><div class="progress-track"><div class="progress-fill" style="width:${(markedCount/total)*100}%"></div></div>`;
+    card.appendChild(pw);
+    con.appendChild(card);
+  });
+}
+
+function renderCurrent(){
+  const cur=called[0];
+  document.getElementById("cur-num").textContent=cur||"—";
+  document.getElementById("cur-info").textContent=called.length+" nikaale · "+(90-called.length)+" bache";
+  const rn=document.getElementById("recent-nums");
+  rn.innerHTML=called.slice(1,6).map(n=>`<div class="recent-num">${n}</div>`).join("");
+}
+
+function renderAll(){renderCurrent();renderTickets();renderBoard();}
+
+// ============ GAME LOGIC ============
+function startGame(numTk){
+  tickets=Array.from({length:numTk},generateTicket);
+  markedPerTicket=tickets.map(()=>new Set());
+  claimedPerTicket=tickets.map(()=>({}));
+  bag=shuffle(Array.from({length:90},(_,i)=>i+1));
+  called=[];calledSet=new Set();
+  autoPlay=false;clearInterval(autoTimer);
+  document.getElementById("gameover").style.display="none";
+  document.getElementById("btn-auto").textContent="▶ Auto Play";
+  showScreen("game");
+  renderAll();
+}
+
+function newGame(){
+  document.getElementById("gameover").style.display="none";
+  startGame(tickets.length||1);
+}
+
+function callNext(){
+  if(bag.length===0){endGame();return;}
+  const num=bag.shift();
+  called.unshift(num);
+  calledSet.add(num);
+  // Auto mark
+  tickets.forEach((tk,i)=>{
+    if(tk.flat().includes(num)) markedPerTicket[i].add(num);
+  });
+  // Check prizes
+  let anyFull=false;
+  tickets.forEach((tk,i)=>{
+    const won=checkPrizes(tk,calledSet,claimedPerTicket[i]);
+    Object.keys(won).forEach(k=>{
+      claimedPerTicket[i][k]=true;
+      const p=PRIZES.find(x=>x.id===k);
+      showToast("🎉 Ticket #"+(i+1)+" — "+p.label+" jeet liya!");
+      if(k==="fullHouse"){launchConfetti();anyFull=true;}
+    });
+  });
+  renderAll();
+  if(anyFull||bag.length===0) endGame();
+}
+
+function endGame(){
+  clearInterval(autoTimer);autoPlay=false;
+  document.getElementById("btn-auto").textContent="▶ Auto Play";
+  const anyFull=claimedPerTicket.some(c=>c.fullHouse);
+  document.getElementById("go-icon").textContent=anyFull?"🏆":"🎱";
+  document.getElementById("go-title").textContent=anyFull?"Full House!":"Game Over!";
+  document.getElementById("go-title").style.color=anyFull?"#4ade80":"#c4b5fd";
+  document.getElementById("go-sub").textContent=called.length+" numbers call hue";
+  document.getElementById("gameover").style.display="flex";
+}
+
+function toggleAuto(){
+  autoPlay=!autoPlay;
+  document.getElementById("btn-auto").textContent=autoPlay?"⏸ Pause":"▶ Auto Play";
+  if(autoPlay){autoTimer=setInterval(()=>{if(bag.length===0){clearInterval(autoTimer);endGame();}else callNext();},speed);}
+  else clearInterval(autoTimer);
+}
+
+function updateSpeed(v){
+  speed=parseInt(v);
+  document.getElementById("speed-label").textContent=(speed/1000)+"s";
+  if(autoPlay){clearInterval(autoTimer);autoTimer=setInterval(()=>{if(bag.length===0){clearInterval(autoTimer);endGame();}else callNext();},speed);}
+}
+
+// ============ PAYMENT ============
+function renderPlans(){
+  const el=document.getElementById("plan-list");
+  el.innerHTML=PLANS.map(p=>`
+    <div class="plan-card" id="plan-${p.id}" onclick="selectPlan('${p.id}')"
+      style="background:${selPlan.id===p.id?p.color+'22':'#1a0d35'};border:2px solid ${selPlan.id===p.id?p.color:'#2d1654'}">
+      ${p.popular?`<div class="popular-tag" style="background:${p.color}">BEST VALUE</div>`:""}
+      <div class="plan-row">
+        <div><div class="plan-name">${p.label}</div><div class="plan-sub">${p.tickets} ticket${p.tickets>1?"s":""} milenge</div></div>
+        <div class="plan-price" style="color:${p.color}">₹${p.price}</div>
+      </div>
+    </div>`).join("");
+}
+
+function selectPlan(id){selPlan=PLANS.find(p=>p.id===id);renderPlans();}
+
+function openPayment(){
+  document.getElementById("payment-modal").style.display="flex";
+  document.getElementById("pay-step-choose").style.display="block";
+  document.getElementById("pay-step-form").style.display="none";
+  document.getElementById("pay-step-done").style.display="none";
+  renderPlans();
+}
+function closePayment(){document.getElementById("payment-modal").style.display="none";}
+
+function payStep1(){
+  document.getElementById("pay-step-choose").style.display="block";
+  document.getElementById("pay-step-form").style.display="none";
+}
+function payStep2(){
+  document.getElementById("pay-step-choose").style.display="none";
+  document.getElementById("pay-step-form").style.display="block";
+  document.getElementById("sel-plan-label").textContent=selPlan.label+" — ₹"+selPlan.price;
+  document.getElementById("pay-btn").textContent="💳 ₹"+selPlan.price+" Pay Karein";
+  ["name","phone","email"].forEach(f=>{document.getElementById("f-"+f).value="";document.getElementById("err-"+f).textContent="";});
+}
+
+function processPay(){
+  const name=document.getElementById("f-name").value.trim();
+  const phone=document.getElementById("f-phone").value.trim();
+  const email=document.getElementById("f-email").value.trim();
+  let ok=true;
+  if(!name){document.getElementById("err-name").textContent="Naam zaroori hai";ok=false;}
+  if(!/^\d{10}$/.test(phone)){document.getElementById("err-phone").textContent="10 digit ka number daalein";ok=false;}
+  if(email&&!/\S+@\S+\.\S+/.test(email)){document.getElementById("err-email").textContent="Sahi email daalein";ok=false;}
+  if(!ok)return;
+
+  // ========= RAZORPAY INTEGRATION =========
+  const RAZORPAY_KEY = "rzp_test_SzpzIuMWZVk1Ce";
+  const rzp = new window.Razorpay({
+    key: RAZORPAY_KEY,
+    amount: selPlan.price * 100,
+    currency: "INR",
+    name: "Housie Game",
+    description: selPlan.label,
+    prefill: { name, contact: phone, email },
+    theme: { color: "#7c3aed" },
+    handler: function(response) {
+      paySuccess();
+    }
+  });
+  rzp.open();
+  return;
+
+  // Demo (real mein upar wala use karein)
+  document.getElementById("pay-btn").textContent="⏳ Processing...";
+  document.getElementById("pay-btn").disabled=true;
+  setTimeout(paySuccess, 2000);
+}
+
+function paySuccess(){
+  document.getElementById("pay-step-form").style.display="none";
+  document.getElementById("pay-step-done").style.display="block";
+  document.getElementById("pay-success-msg").textContent=selPlan.tickets+" aur ticket"+(selPlan.tickets>1?"s":"")+" mil gaye!";
+  totalTickets+=selPlan.tickets;
+  showToast("✅ "+selPlan.tickets+" ticket"+(selPlan.tickets>1?"s":"")+" mil gaye!","success");
+  setTimeout(()=>{
+    closePayment();
+    if(document.getElementById("screen-game").classList.contains("active")){
+      // Add tickets to current game
+      const newTks=Array.from({length:selPlan.tickets},generateTicket);
+      tickets=[...tickets,...newTks];
+      markedPerTicket=[...markedPerTicket,...newTks.map(()=>new Set())];
+      claimedPerTicket=[...claimedPerTicket,...newTks.map(()=>({}))];
+      renderAll();
+    }
+  },2000);
+}
+
+// Init board on first load
+window.addEventListener("load",()=>{
+  renderBoard();
+});
+</script>
+<!-- Razorpay (uncomment when key add ho) -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</div>
+
+<!-- SPIN GAME -->
+<div id="portal-spin" class="portal-screen">
+  <button class="back-to-portal" onclick="showPortal()">← Games</button>
+  
+
+<h1>🎰 SPIN & WIN</h1>
+<p class="tagline">Wheel ghumao, prizes jeeto!</p>
+
+<div class="wheel-wrap">
+  <div class="pointer">▼</div>
+  <canvas id="wheel" width="320" height="320"></canvas>
+</div>
+
+<div class="prize-display">
+  <div class="prize-label">AAPKA PRIZE</div>
+  <div class="prize-value" id="prize-val">Spin karo! 🎰</div>
+  <div class="ticket-info" id="ticket-info">Tickets: <span id="ticket-count">3</span> bache</div>
+</div>
+
+<div class="tickets-row">
+  <button class="ticket-btn" onclick="buyTickets()">🎟️ Aur Tickets Kharido</button>
+</div>
+
+<button class="spin-btn" id="spin-btn" onclick="spinWheel()">🎰 SPIN!</button>
+
+<div class="stats">
+  <div class="stat-box"><div class="stat-val" id="total-spins">0</div><div class="stat-lbl">Total Spins</div></div>
+  <div class="stat-box"><div class="stat-val" id="total-wins">0</div><div class="stat-lbl">Wins</div></div>
+  <div class="stat-box"><div class="stat-val" id="win-rate">0%</div><div class="stat-lbl">Win Rate</div></div>
+</div>
+
+<div class="history">
+  <h3>🏆 Recent Results</h3>
+  <div id="history-list"><div style="color:#6b46c1;font-size:.8rem;text-align:center">Abhi koi result nahi</div></div>
+</div>
+
+<!-- Payment Modal -->
+<div class="overlay" id="pay-modal" style="display:none">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <h2>🎟️ Tickets Kharido</h2>
+    <div id="plans"></div>
+    <button class="pay-btn" onclick="doPay()">💳 Pay Karein</button>
+    <div style="font-size:.7rem;color:#6b46c1;text-align:center;margin-top:8px">🔒 Razorpay se secure payment</div>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+// ===== WHEEL SEGMENTS =====
+const SEGMENTS = [
+  {label:"₹500",  color:"#f59e0b", prize:"₹500 Cash!",   isWin:true,  weight:2},
+  {label:"Try Again", color:"#7c3aed", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"₹100",  color:"#db2777", prize:"₹100 Cash!",   isWin:true,  weight:4},
+  {label:"Try Again", color:"#1e0f3a", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"FREE Spin", color:"#10b981", prize:"Free Spin mila!", isWin:true,  weight:5},
+  {label:"Try Again", color:"#2d1654", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"₹1000", color:"#ef4444", prize:"₹1000 Cash!",  isWin:true,  weight:1},
+  {label:"Try Again", color:"#1a0d35", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"₹50",   color:"#3b82f6", prize:"₹50 Cash!",    isWin:true,  weight:6},
+  {label:"Try Again", color:"#374151", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"2x Bonus", color:"#8b5cf6", prize:"2x Bonus!",     isWin:true,  weight:3},
+  {label:"Try Again", color:"#111827", prize:"Phir try karo!", isWin:false, weight:8},
+];
+
+const PLANS = [
+  {id:"s", label:"5 Spins",  price:10, spins:5},
+  {id:"m", label:"15 Spins", price:25, spins:15},
+  {id:"l", label:"35 Spins", price:50, spins:35},
+];
+
+let tickets = 3, spinning = false, currentAngle = 0;
+let totalSpins = 0, totalWins = 0, history = [];
+let selPlan = PLANS[1];
+
+// ===== DRAW WHEEL =====
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+
+function drawWheel(angle) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const arc = (2 * Math.PI) / SEGMENTS.length;
+
+  SEGMENTS.forEach((seg, i) => {
+    const start = angle + i * arc;
+    const end = start + arc;
+
+    // Segment
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = seg.color;
+    ctx.fill();
+    ctx.strokeStyle = "#0f0720";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Text
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 13px Arial";
+    ctx.shadowColor = "#000";
+    ctx.shadowBlur = 3;
+    ctx.fillText(seg.label, r - 10, 5);
+    ctx.restore();
+  });
+
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, 28, 0, 2 * Math.PI);
+  ctx.fillStyle = "#0f0720";
+  ctx.fill();
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 18px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("🎰", cx, cy + 7);
+}
+
+drawWheel(0);
+
+// ===== SPIN =====
+function getWeightedIndex() {
+  const total = SEGMENTS.reduce((s, seg) => s + seg.weight, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < SEGMENTS.length; i++) {
+    r -= SEGMENTS[i].weight;
+    if (r <= 0) return i;
+  }
+  return 0;
+}
+
+function spinWheel() {
+  if (spinning) return;
+  if (tickets <= 0) { buyTickets(); return; }
+
+  tickets--;
+  document.getElementById("ticket-count").textContent = tickets;
+  spinning = true;
+  document.getElementById("spin-btn").disabled = true;
+  document.getElementById("prize-val").textContent = "Spinning... 🌀";
+
+  const targetIdx = getWeightedIndex();
+  const arc = (2 * Math.PI) / SEGMENTS.length;
+  const targetAngle = -(targetIdx * arc + arc / 2) + Math.PI / 2 - currentAngle % (2 * Math.PI);
+  const extraSpins = (5 + Math.floor(Math.random() * 5)) * 2 * Math.PI;
+  const totalRotation = extraSpins + targetAngle;
+  const duration = 4000;
+  const start = performance.now();
+  const startAngle = currentAngle;
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4);
+    currentAngle = startAngle + totalRotation * ease;
+    drawWheel(currentAngle);
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      spinning = false;
+      document.getElementById("spin-btn").disabled = false;
+      showResult(SEGMENTS[targetIdx]);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function showResult(seg) {
+  totalSpins++;
+  document.getElementById("total-spins").textContent = totalSpins;
+
+  if (seg.isWin) {
+    totalWins++;
+    if (seg.label === "FREE Spin") tickets++;
+    document.getElementById("ticket-count").textContent = tickets;
+    launchConfetti();
+  }
+
+  document.getElementById("total-wins").textContent = totalWins;
+  document.getElementById("win-rate").textContent = Math.round((totalWins/totalSpins)*100) + "%";
+  document.getElementById("prize-val").textContent = seg.prize;
+  document.getElementById("prize-val").style.color = seg.isWin ? "#4ade80" : "#6b46c1";
+
+  // History
+  history.unshift({label: seg.label, win: seg.isWin, time: new Date().toLocaleTimeString('hi-IN')});
+  if (history.length > 8) history.pop();
+  renderHistory();
+
+  if (seg.isWin) showToast("🎉 " + seg.prize);
+}
+
+function renderHistory() {
+  const el = document.getElementById("history-list");
+  if (history.length === 0) { el.innerHTML = '<div style="color:#6b46c1;font-size:.8rem;text-align:center">Abhi koi result nahi</div>'; return; }
+  el.innerHTML = history.map(h =>
+    `<div class="history-item"><span>${h.time}</span><span class="${h.win?'win':'lose'}">${h.label}</span></div>`
+  ).join("");
+}
+
+// ===== PAYMENT =====
+const RAZORPAY_KEY = "rzp_test_SzpzIuMWZVk1Ce";
+
+function buyTickets() {
+  renderPlans();
+  document.getElementById("pay-modal").style.display = "flex";
+}
+function closeModal() { document.getElementById("pay-modal").style.display = "none"; }
+
+function renderPlans() {
+  document.getElementById("plans").innerHTML = PLANS.map(p =>
+    `<div class="plan ${selPlan.id===p.id?'sel':''}" onclick="selPlan=PLANS.find(x=>x.id==='${p.id}');renderPlans()">
+      <div class="plan-row">
+        <div><div class="plan-name">${p.label}</div><div class="plan-sub">${p.spins} spins milenge</div></div>
+        <div class="plan-price">₹${p.price}</div>
+      </div>
+    </div>`
+  ).join("");
+}
+
+function doPay() {
+  closeModal();
+  const rzp = new window.Razorpay({
+    key: RAZORPAY_KEY,
+    amount: selPlan.price * 100,
+    currency: "INR",
+    name: "Spin & Win",
+    description: selPlan.label,
+    theme: { color: "#fbbf24" },
+    handler: function() {
+      tickets += selPlan.spins;
+      document.getElementById("ticket-count").textContent = tickets;
+      showToast("✅ " + selPlan.spins + " spins mil gaye!");
+    }
+  });
+  rzp.open();
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const d = document.createElement("div");
+  d.className = "toast";
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 3000);
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const colors = ["#fbbf24","#f59e0b","#db2777","#4ade80","#60a5fa","#a855f7"];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const el = document.createElement("div");
+      el.className = "confetti-piece";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.animationDuration = (Math.random()*2+1.5) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }, i * 50);
+  }
+}
+</script>
+
+</div>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2L9PDQJN0"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-H2L9PDQJN0');
+</script>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<!-- Portal Logic -->
+<script>
+function showGame(game) {
+  document.querySelectorAll('.portal-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('portal-' + game).classList.add('active');
+  window.scrollTo(0, 0);
+  if(game === 'housie') { try { renderBoard(); } catch(e){} }
+  if(game === 'spin') { try { drawWheel(0); } catch(e){} }
+}
+function showPortal() {
+  document.querySelectorAll('.portal-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('portal-home').classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+
+<!-- Housie Scripts -->
+<script>
+
+</script>
+
+<!-- Spin Scripts -->
+<script>
+
+// ===== WHEEL SEGMENTS =====
+const SEGMENTS = [
+  {label:"₹500",  color:"#f59e0b", prize:"₹500 Cash!",   isWin:true,  weight:2},
+  {label:"Try Again", color:"#7c3aed", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"₹100",  color:"#db2777", prize:"₹100 Cash!",   isWin:true,  weight:4},
+  {label:"Try Again", color:"#1e0f3a", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"FREE Spin", color:"#10b981", prize:"Free Spin mila!", isWin:true,  weight:5},
+  {label:"Try Again", color:"#2d1654", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"₹1000", color:"#ef4444", prize:"₹1000 Cash!",  isWin:true,  weight:1},
+  {label:"Try Again", color:"#1a0d35", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"₹50",   color:"#3b82f6", prize:"₹50 Cash!",    isWin:true,  weight:6},
+  {label:"Try Again", color:"#374151", prize:"Phir try karo!", isWin:false, weight:8},
+  {label:"2x Bonus", color:"#8b5cf6", prize:"2x Bonus!",     isWin:true,  weight:3},
+  {label:"Try Again", color:"#111827", prize:"Phir try karo!", isWin:false, weight:8},
+];
+
+const PLANS = [
+  {id:"s", label:"5 Spins",  price:10, spins:5},
+  {id:"m", label:"15 Spins", price:25, spins:15},
+  {id:"l", label:"35 Spins", price:50, spins:35},
+];
+
+let tickets = 3, spinning = false, currentAngle = 0;
+let totalSpins = 0, totalWins = 0, history = [];
+let selPlan = PLANS[1];
+
+// ===== DRAW WHEEL =====
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+
+function drawWheel(angle) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const arc = (2 * Math.PI) / SEGMENTS.length;
+
+  SEGMENTS.forEach((seg, i) => {
+    const start = angle + i * arc;
+    const end = start + arc;
+
+    // Segment
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = seg.color;
+    ctx.fill();
+    ctx.strokeStyle = "#0f0720";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Text
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 13px Arial";
+    ctx.shadowColor = "#000";
+    ctx.shadowBlur = 3;
+    ctx.fillText(seg.label, r - 10, 5);
+    ctx.restore();
+  });
+
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, 28, 0, 2 * Math.PI);
+  ctx.fillStyle = "#0f0720";
+  ctx.fill();
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 18px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("🎰", cx, cy + 7);
+}
+
+drawWheel(0);
+
+// ===== SPIN =====
+function getWeightedIndex() {
+  const total = SEGMENTS.reduce((s, seg) => s + seg.weight, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < SEGMENTS.length; i++) {
+    r -= SEGMENTS[i].weight;
+    if (r <= 0) return i;
+  }
+  return 0;
+}
+
+function spinWheel() {
+  if (spinning) return;
+  if (tickets <= 0) { buyTickets(); return; }
+
+  tickets--;
+  document.getElementById("ticket-count").textContent = tickets;
+  spinning = true;
+  document.getElementById("spin-btn").disabled = true;
+  document.getElementById("prize-val").textContent = "Spinning... 🌀";
+
+  const targetIdx = getWeightedIndex();
+  const arc = (2 * Math.PI) / SEGMENTS.length;
+  const targetAngle = -(targetIdx * arc + arc / 2) + Math.PI / 2 - currentAngle % (2 * Math.PI);
+  const extraSpins = (5 + Math.floor(Math.random() * 5)) * 2 * Math.PI;
+  const totalRotation = extraSpins + targetAngle;
+  const duration = 4000;
+  const start = performance.now();
+  const startAngle = currentAngle;
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4);
+    currentAngle = startAngle + totalRotation * ease;
+    drawWheel(currentAngle);
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      spinning = false;
+      document.getElementById("spin-btn").disabled = false;
+      showResult(SEGMENTS[targetIdx]);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function showResult(seg) {
+  totalSpins++;
+  document.getElementById("total-spins").textContent = totalSpins;
+
+  if (seg.isWin) {
+    totalWins++;
+    if (seg.label === "FREE Spin") tickets++;
+    document.getElementById("ticket-count").textContent = tickets;
+    launchConfetti();
+  }
+
+  document.getElementById("total-wins").textContent = totalWins;
+  document.getElementById("win-rate").textContent = Math.round((totalWins/totalSpins)*100) + "%";
+  document.getElementById("prize-val").textContent = seg.prize;
+  document.getElementById("prize-val").style.color = seg.isWin ? "#4ade80" : "#6b46c1";
+
+  // History
+  history.unshift({label: seg.label, win: seg.isWin, time: new Date().toLocaleTimeString('hi-IN')});
+  if (history.length > 8) history.pop();
+  renderHistory();
+
+  if (seg.isWin) showToast("🎉 " + seg.prize);
+}
+
+function renderHistory() {
+  const el = document.getElementById("history-list");
+  if (history.length === 0) { el.innerHTML = '<div style="color:#6b46c1;font-size:.8rem;text-align:center">Abhi koi result nahi</div>'; return; }
+  el.innerHTML = history.map(h =>
+    `<div class="history-item"><span>${h.time}</span><span class="${h.win?'win':'lose'}">${h.label}</span></div>`
+  ).join("");
+}
+
+// ===== PAYMENT =====
+const RAZORPAY_KEY = "rzp_test_SzpzIuMWZVk1Ce";
+
+function buyTickets() {
+  renderPlans();
+  document.getElementById("pay-modal").style.display = "flex";
+}
+function closeModal() { document.getElementById("pay-modal").style.display = "none"; }
+
+function renderPlans() {
+  document.getElementById("plans").innerHTML = PLANS.map(p =>
+    `<div class="plan ${selPlan.id===p.id?'sel':''}" onclick="selPlan=PLANS.find(x=>x.id==='${p.id}');renderPlans()">
+      <div class="plan-row">
+        <div><div class="plan-name">${p.label}</div><div class="plan-sub">${p.spins} spins milenge</div></div>
+        <div class="plan-price">₹${p.price}</div>
+      </div>
+    </div>`
+  ).join("");
+}
+
+function doPay() {
+  closeModal();
+  const rzp = new window.Razorpay({
+    key: RAZORPAY_KEY,
+    amount: selPlan.price * 100,
+    currency: "INR",
+    name: "Spin & Win",
+    description: selPlan.label,
+    theme: { color: "#fbbf24" },
+    handler: function() {
+      tickets += selPlan.spins;
+      document.getElementById("ticket-count").textContent = tickets;
+      showToast("✅ " + selPlan.spins + " spins mil gaye!");
+    }
+  });
+  rzp.open();
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const d = document.createElement("div");
+  d.className = "toast";
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 3000);
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const colors = ["#fbbf24","#f59e0b","#db2777","#4ade80","#60a5fa","#a855f7"];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const el = document.createElement("div");
+      el.className = "confetti-piece";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.animationDuration = (Math.random()*2+1.5) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }, i * 50);
+  }
+}
+
+</script>
+
+</body>
+</html>
